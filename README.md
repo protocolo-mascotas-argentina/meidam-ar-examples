@@ -15,7 +15,8 @@ Ejemplos de código para implementar [MEIDAM-AR](https://github.com/protocolo-ma
 
 | Ejemplo | Versión | Cláusula | PHP | JS |
 |---|---|---|---|---|
-| Redondear coordenadas antes de compartir | Intercambio 0.3.0 | `obligations[3]` | [RoundCoordinates](php/src/Exchange/V0_3_0/RoundCoordinates.php) | — |
+| Redondear coordenadas antes de compartir | Intercambio 0.3.0 | `obligations[3]` | [RoundCoordinates](php/src/Exchange/V0_3_0/RoundCoordinates.php) | [round-coordinates](js/src/exchange/0.3.0/round-coordinates.mjs) |
+| Ubicación de un caso encontrado para `POST /cases`, acotada a Argentina (de MEIDAM-AR#4) | Intercambio 0.3.0 | `endpoints[6]`, `obligations[3]` | [FoundCaseLocation](php/src/Exchange/V0_3_0/FoundCaseLocation.php) | [found-case-location](js/src/exchange/0.3.0/found-case-location.mjs) |
 
 ## Cómo se usa la especificación
 

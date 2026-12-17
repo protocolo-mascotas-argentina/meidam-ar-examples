@@ -2,10 +2,11 @@
 // Si ya está ese tag, no hace nada. Para cambiar de versión, se cambia el tag y se vuelve a correr.
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, rmSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 const root = new URL('..', import.meta.url);
 const { meidam } = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
-const target = new URL('.meidam-ar/', root).pathname;
+const target = fileURLToPath(new URL('.meidam-ar/', root));
 
 const current = () => {
   try {

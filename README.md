@@ -16,6 +16,7 @@ Ejemplos de código para implementar [MEIDAM-AR](https://github.com/protocolo-ma
 | Ejemplo | Versión | Cláusula | PHP | JS |
 |---|---|---|---|---|
 | Redondear coordenadas antes de compartir | Intercambio 0.3.0 | `obligations[3]` | [RoundCoordinates](php/src/Exchange/V0_3_0/RoundCoordinates.php) | — |
+| Leer los segundos de `Retry-After` sin redondear ni ejecutar reintentos | Intercambio 0.3.0 | Convención Límites; `rate-limited` (429) | [RetryDelay](php/src/Exchange/V0_3_0/RetryDelay.php) | [retry-delay](js/src/exchange/0.3.0/retry-delay.mjs) |
 
 ## Cómo se usa la especificación
 

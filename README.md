@@ -16,6 +16,11 @@ Ejemplos de código para implementar [MEIDAM-AR](https://github.com/protocolo-ma
 | Ejemplo | Versión | Cláusula | PHP | JS |
 |---|---|---|---|---|
 | Redondear coordenadas antes de compartir | Intercambio 0.3.0 | `obligations[3]` | [RoundCoordinates](php/src/Exchange/V0_3_0/RoundCoordinates.php) | — |
+| Leer la ficha de descubrimiento de un origen conocido | Intercambio 0.3.0 | [`discovery`](https://github.com/protocolo-mascotas-argentina/MEIDAM-AR/blob/v0.3.0/exchange/0.3.0.json) | [ReadDiscovery](php/src/Exchange/V0_3_0/ReadDiscovery.php) | [read-discovery](js/src/exchange/0.3.0/read-discovery.mjs) |
+
+### Descubrimiento de un origen conocido
+
+El ejemplo recibe una ficha ya decodificada de `/.well-known/meidam.json` y el dominio del que se obtuvo. Comprueba que el dominio coincide con `publisher` y que tanto `protocol_versions` como `meidam_versions` incluyen `0.3.0`. Solo comprueba identidad declarada y compatibilidad de versiones: no busca plataformas, no hace solicitudes, no valida el documento completo ni concede permisos.
 
 ## Cómo se usa la especificación
 

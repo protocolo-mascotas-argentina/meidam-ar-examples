@@ -16,6 +16,7 @@ Ejemplos de código para implementar [MEIDAM-AR](https://github.com/protocolo-ma
 | Ejemplo | Versión | Cláusula | PHP | JS |
 |---|---|---|---|---|
 | Redondear coordenadas antes de compartir | Intercambio 0.3.0 | `obligations[3]` | [RoundCoordinates](php/src/Exchange/V0_3_0/RoundCoordinates.php) | — |
+| Consultar si el descubrimiento anuncia `cases:write` | Intercambio 0.3.0 | `discovery.fields` y `obligations[0]` | [PushCapability](php/src/Exchange/V0_3_0/PushCapability.php) | [isPushCapabilityAdvertised](js/src/exchange/0.3.0/push-capability.mjs) |
 
 ## Cómo se usa la especificación
 

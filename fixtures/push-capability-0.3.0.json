@@ -1,0 +1,213 @@
+[
+  {
+    "name": "declaración exacta",
+    "discovery": {
+      "protocol_versions": [
+        "0.3.0"
+      ],
+      "capabilities": [
+        "cases:write"
+      ]
+    },
+    "expected": true
+  },
+  {
+    "name": "acepta otras versiones anunciadas y capacidades desconocidas",
+    "discovery": {
+      "protocol_versions": [
+        "0.2.0",
+        "0.3.0"
+      ],
+      "capabilities": [
+        "future:read",
+        "cases:write"
+      ]
+    },
+    "expected": true
+  },
+  {
+    "name": "el campo es optativo; si falta no presume soporte",
+    "discovery": {
+      "protocol_versions": [
+        "0.3.0"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "lista vacía",
+    "discovery": {
+      "protocol_versions": [
+        "0.3.0"
+      ],
+      "capabilities": []
+    },
+    "expected": false
+  },
+  {
+    "name": "solo capacidad desconocida",
+    "discovery": {
+      "protocol_versions": [
+        "0.3.0"
+      ],
+      "capabilities": [
+        "future:read"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "no normaliza mayúsculas ni espacios",
+    "discovery": {
+      "protocol_versions": [
+        "0.3.0"
+      ],
+      "capabilities": [
+        "CASES:WRITE",
+        "cases:write ",
+        " cases:write"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "no infiere el protocolo de la versión de datos",
+    "discovery": {
+      "meidam_versions": [
+        "0.3.0"
+      ],
+      "capabilities": [
+        "cases:write"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "no infiere soporte de otra versión",
+    "discovery": {
+      "protocol_versions": [
+        "0.3.1"
+      ],
+      "capabilities": [
+        "cases:write"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "no acepta versión abreviada ni con prefijo",
+    "discovery": {
+      "protocol_versions": [
+        "0.3",
+        "v0.3.0",
+        "0.3.0 "
+      ],
+      "capabilities": [
+        "cases:write"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "versión declarada como cadena y no lista",
+    "discovery": {
+      "protocol_versions": "0.3.0",
+      "capabilities": [
+        "cases:write"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "versión declarada como objeto numerado",
+    "discovery": {
+      "protocol_versions": {
+        "0": "0.3.0"
+      },
+      "capabilities": [
+        "cases:write"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "lista de versiones de tipos mixtos",
+    "discovery": {
+      "protocol_versions": [
+        "0.3.0",
+        3
+      ],
+      "capabilities": [
+        "cases:write"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "capability como texto",
+    "discovery": {
+      "protocol_versions": [
+        "0.3.0"
+      ],
+      "capabilities": "cases:write"
+    },
+    "expected": false
+  },
+  {
+    "name": "capability como objeto numerado",
+    "discovery": {
+      "protocol_versions": [
+        "0.3.0"
+      ],
+      "capabilities": {
+        "0": "cases:write"
+      }
+    },
+    "expected": false
+  },
+  {
+    "name": "capabilities nulo",
+    "discovery": {
+      "protocol_versions": [
+        "0.3.0"
+      ],
+      "capabilities": null
+    },
+    "expected": false
+  },
+  {
+    "name": "capabilities de tipos mixtos",
+    "discovery": {
+      "protocol_versions": [
+        "0.3.0"
+      ],
+      "capabilities": [
+        {
+          "name": "unknown"
+        },
+        "cases:write"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "no se usa éxito de autorización como sustituto",
+    "discovery": {
+      "protocol_versions": [
+        "0.3.0"
+      ],
+      "authorized": true
+    },
+    "expected": false
+  },
+  {
+    "name": "descubrimiento nulo",
+    "discovery": null,
+    "expected": false
+  },
+  {
+    "name": "descubrimiento como lista",
+    "discovery": [],
+    "expected": false
+  }
+]
